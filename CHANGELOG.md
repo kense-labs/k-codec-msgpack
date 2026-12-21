@@ -2,6 +2,15 @@
 
 All notable changes to `k-codec-msgpack` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-22
+
+### Added
+- Added `write_int`, `write_nil`, `write_bool`, `write_str`, `write_bin`, `write_array_header`, and `write_map_header` encoders.
+- Extended `decode_value` to decode signed `int8`/`int16`/`int32` (`0xd0..0xd2`) and 16/32-bit array/map headers (`0xdc..0xdf`).
+
+### Changed
+- Unrolled width decoding and encoding paths in `decode_value` and `write_uint`.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification

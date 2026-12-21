@@ -3,8 +3,16 @@
 建议导入名为 `codec_msgpack`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-decode_value(input, options) -> Result
-msgpack_diagnostic(error) -> Diagnostic
+decode_value(s: const u8[:], at: i64, out: Value&) -> bool
+write_uint(x: i64, out: u8[>..]&) -> bool
+write_int(x: i64, out: u8[>..]&) -> bool
+write_nil(out: u8[>..]&) -> bool
+write_bool(v: bool, out: u8[>..]&) -> bool
+write_str(s: const u8[:], out: u8[>..]&) -> bool
+write_bin(s: const u8[:], out: u8[>..]&) -> bool
+write_array_header(len: i64, out: u8[>..]&) -> bool
+write_map_header(len: i64, out: u8[>..]&) -> bool
+msgpack_diagnostic(at: i64) -> u8[>..]
 ```
 
 | 契约 | 含义 |
